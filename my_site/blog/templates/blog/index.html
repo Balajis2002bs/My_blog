@@ -1,0 +1,41 @@
+{%extends "base.html"%}
+{%load static%}
+
+{%block title%}My Blog{%endblock%}
+{%block css_files%}
+    <link rel="stylesheet" href="{% static 'blog/posts.css' %}">
+    <link rel="stylesheet" href="{% static 'blog/post-detail.css' %}">
+    <link rel="stylesheet" href="{% static 'blog/index.css' %}">
+{%endblock%}
+
+
+
+{%block content%}
+  
+    <section id="welcome">
+        <header>
+            <img src="{% static 'blog/images/b_ps.jpg' %}" alt="Balaji - The Author of this Blog">
+            <h2>Balaji's Blog</h2>
+            </header>
+            <p>Welcome to my blog! Here, I share my thoughts, experiences, and insights on various topics. Feel free to explore and engage with the content.</p>
+    </section>
+    <section id="recent-posts">
+        <header>
+            <h2>Recent Posts</h2>
+        </header>
+        <ul>
+            {% for post in posts  %}
+           {% include "blog/includes/post.html" %}
+           {% endfor %}
+        </ul>
+        </section>
+    <section id="about">
+        
+            <h2>What I do</h2>
+        <p>I love programming, I Love to eat different kinds of foods in various places.</p>
+        <P>I'm a Passionate Programmer, I love to explore new technologies and learn new things. I also love to travel and explore new places.</P>    
+    
+    </section>
+    
+  
+{%endblock%}
